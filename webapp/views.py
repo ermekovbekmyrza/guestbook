@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from .models import Entry
 from .forms import EntryForm
@@ -24,3 +24,23 @@ def entry_add(request):
             'add_form': form
         })
     return redirect(reverse('entry_list'))
+
+def entry_edit(request, pk):
+    entry = get_object_or_404(Entry, pk=pk)
+    if request.method == 'POST':
+        form = EntryForm(request.POST)
+        if form.is_valid():
+            entry.author_name = form.cleaned_data['author_name']
+            entry.author_email = form.cleaned_data['author_email']
+            entry.text = form.cleaned_data['text']
+            entry.save()
+            return redirect(reverse('entry_list'))
+    else:
+        form = EntryForm(initial={
+            'author_name': entry.author_name,
+            'author_email': entry.author_email,
+            'text': entry.text
+        })
+    return render(request, 'entry_edit.html', {'form': form, 'entry': entry})
+
+
