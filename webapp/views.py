@@ -6,7 +6,10 @@ from .forms import EntryForm, DeleteForm
 def entry_list(request):
     entries = Entry.objects.filter(status='active').order_by('-created_at')
     add_form = EntryForm()
-    return render(request, 'entry_list.html', {'entries': entries})
+    return render(request, 'entry_list.html', {
+    'entries': entries,
+    'add_form': add_form
+    })
 
 def entry_add(request):
     if request.method == 'POST':
