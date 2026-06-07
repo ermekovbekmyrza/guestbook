@@ -29,4 +29,14 @@
 {% empty %}
 <p class="text-muted">Записей нет.</p>
 {% endfor %}
+<div class="card mt-4">
+    <div class="card-body">
+        <h4>Добавить новую запись</h4>
+        <form method="post" action="{% url 'entry_add' %}" style="max-width: 400px;">
+            {% csrf_token %}
+            {% include 'form_fields.html' with form=add_form %}
+            <button type="submit" class="btn btn-primary">Добавить</button>
+        </form>
+    </div>
+</div>
 {% endblock %}
