@@ -1,0 +1,74 @@
+[
+{
+  "model": "webapp.entry",
+  "pk": 1,
+  "fields": {
+    "author_name": "Иван Петров",
+    "author_email": "ivan@mail.ru",
+    "text": "Спасибо за работу! Все очень нравится",
+    "created_at": "2026-06-07T05:00:00.567Z",
+    "updated_at": "2026-06-07T05:00:00.567Z",
+    "status": "active"
+  }
+},
+{
+  "model": "webapp.entry",
+  "pk": 2,
+  "fields": {
+    "author_name": "Дмитрий Соколов",
+    "author_email": "dmitry@mail.ru",
+    "text": "Нашёл нужную информацию в крайтчайшие сроки. Качество сервиса - лайк.",
+    "created_at": "2026-06-07T05:00:48.057Z",
+    "updated_at": "2026-06-07T05:00:48.057Z",
+    "status": "active"
+  }
+},
+{
+  "model": "webapp.entry",
+  "pk": 3,
+  "fields": {
+    "author_name": "Эрмеков Бекмырза",
+    "author_email": "ermekov.top@gmail.com",
+    "text": "У Вас самый лучший сервис в Вашей сфере, у меня был действительно большой опыт",
+    "created_at": "2026-06-07T05:01:39.635Z",
+    "updated_at": "2026-06-07T05:01:39.635Z",
+    "status": "active"
+  }
+},
+{
+  "model": "webapp.entry",
+  "pk": 4,
+  "fields": {
+    "author_name": "Сергей Кузнецов",
+    "author_email": "serega.kuz@gmail.com",
+    "text": "Тест",
+    "created_at": "2026-06-07T05:02:30.070Z",
+    "updated_at": "2026-06-07T05:02:30.070Z",
+    "status": "blocked"
+  }
+},
+{
+  "model": "webapp.entry",
+  "pk": 5,
+  "fields": {
+    "author_name": "Темирбеков Актан",
+    "author_email": "temiraka@gmail.com",
+    "text": "Спасибо разработчикам за качественный проект.",
+    "created_at": "2026-06-07T05:03:52.240Z",
+    "updated_at": "2026-06-07T05:03:52.240Z",
+    "status": "active"
+  }
+},
+{
+  "model": "webapp.entry",
+  "pk": 6,
+  "fields": {
+    "author_name": "Жуманов Айтегин",
+    "author_email": "jumanov@gmail.com",
+    "text": "Обнаружил небольшую ошибку на одной из страниц.",
+    "created_at": "2026-06-07T05:04:46.351Z",
+    "updated_at": "2026-06-07T05:04:46.351Z",
+    "status": "blocked"
+  }
+}
+]
