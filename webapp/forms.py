@@ -23,3 +23,13 @@ class EntryForm(forms.Form):
         }),
         label='Текст'
     )
+
+
+class DeleteForm(forms.Form):
+    email = forms.EmailField(
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите email для подтверждения'
+        }),
+        label='Email автора'
+    )

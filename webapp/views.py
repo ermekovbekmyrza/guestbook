@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from .models import Entry
-from .forms import EntryForm
+from .forms import EntryForm, DeleteForm
 
 def entry_list(request):
     entries = Entry.objects.filter(status='active').order_by('-created_at')
@@ -43,4 +43,21 @@ def entry_edit(request, pk):
         })
     return render(request, 'entry_edit.html', {'form': form, 'entry': entry})
 
-
+def entry_delete(request, pk):
+    entry = get_object_or_404(Entry, pk=pk)
+    if request.method == 'POST':
+        form = DeleteForm(request.POST)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            if email == entry.author_email:
+                entry.delete()
+                return redirect(reverse('entry_list'))
+            else:
+                form.add_error('email', 'Неверная почта!')
+        return render(request, 'entry_delete.html', {
+            'form': form,
+            'entry': entry
+        })
+    else:
+        form = DeleteForm()
+    return render(request, 'entry_delete.html', {'form': form, 'entry': entry})
